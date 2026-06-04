@@ -1,0 +1,155 @@
+style
+body {
+    background-color: red;
+}
+/* 1. BASE STYLES & RESETS */
+body {
+    background-color: #f0f2f5;
+    font-family: system-ui, Arial, sans-serif;
+    padding: 15px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    background-color: #0a0a40;
+    color: #e6e6e6;
+    border-radius: 10px;
+    padding: 12px 5px;
+    margin: 10px 0 20px 0;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #000;
+    font-size: 1.3rem;
+}
+
+/* 2. MOBILE-FIRST DEFAULT LAYOUT (Single Column) */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; /* One full-width column on phones */
+    gap: 15px;
+    grid-template-areas: 
+        "days"
+        "workout-a"
+        "muscle-a"
+        "workout-b"
+        "muscle-b"
+        "days-2"
+        "workout-b2"
+        "muscle-b2"
+        "workout-a2"
+        "muscle-a2";
+}
+
+/* Base Card Styles */
+.days, .days-2, 
+.workout-a, .workout-b, .workout-a2, .workout-b2, 
+.muscle-a, .muscle-b, .muscle-a2, .muscle-b2 {
+    background-color: #e8e9eb;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Precise Grid Area Assignments */
+.days       { grid-area: days; gap: 15px; }
+.days-2     { grid-area: days-2; gap: 15px; }
+.workout-a  { grid-area: workout-a; }
+.workout-b  { grid-area: workout-b; }
+.muscle-a   { grid-area: muscle-a; text-align: center; }
+.muscle-b   { grid-area: muscle-b; text-align: center; }
+.workout-b2 { grid-area: workout-b2; }
+.muscle-b2  { grid-area: muscle-b2; text-align: center; }
+.workout-a2 { grid-area: workout-a2; }
+.muscle-a2  { grid-area: muscle-a2; text-align: center; }
+
+/* Day Spans & Highlights */
+.days span, .days-2 span {
+    display: block;
+    color: #444;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* Paragraph Text Defaults */
+p {
+    font-size: 1rem;
+    color: #1b1b1b;
+    margin: 0;
+}
+
+/* Exercise List Item Borders (Mobile Layout Optimization) */
+.workout-a p, .workout-b p, .workout-a2 p, .workout-b2 p,
+.muscle-a p, .muscle-b p, .muscle-a2 p, .muscle-b2 p {
+    padding: 12px 0;
+    border-bottom: 1px solid #d4d5d7;
+}
+
+/* Remove the border from the very last item in each card */
+.workout-a p:last-child, .workout-b p:last-child, 
+.workout-a2 p:last-child, .workout-b2 p:last-child,
+.muscle-a p:last-child, .muscle-b p:last-child, 
+.muscle-a2 p:last-child, .muscle-b2 p:last-child {
+    border-bottom: none;
+}
+
+/* Clean up list spacing within the comment/info sections */
+ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+}
+
+ul li {
+    margin: 8px 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* 3. DESKTOP RESPONSIVE LAYER (Wider screens) */
+@media (min-width: 769px) {
+    body {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        padding: 15px 0;
+    }
+
+    .grid-container {
+        /* Sidebars stay neat, middle Workout section becomes beautifully big */
+        grid-template-columns: 0.8fr 0.6fr 2.5fr 1.6fr; 
+        grid-template-areas: 
+            "days   days       workout-a       muscle-a"
+            "days   days       workout-b       muscle-b"
+            "days-2 days-2     workout-b2      muscle-b2"
+            "days-2 days-2     workout-a2      muscle-a2";
+    }
+
+    /* Distribute exercises evenly across the card height on large displays */
+    .workout-a, .workout-b, .workout-a2, .workout-b2, 
+    .muscle-a, .muscle-b, .muscle-a2, .muscle-b2 {
+        justify-content: space-between;
+    }
+
+    .workout-a p, .workout-b p, .workout-a2 p, .workout-b2 p,
+    .muscle-a p, .muscle-b p, .muscle-a2 p, .muscle-b2 p {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        border-bottom: none; /* Hide the mobile separating borders on desktop */
+        padding: 4px 0;
+    }
+
+    .muscle-a p, .muscle-b p, .muscle-a2 p, .muscle-b2 p {
+        justify-content: center;
+    }
+}
